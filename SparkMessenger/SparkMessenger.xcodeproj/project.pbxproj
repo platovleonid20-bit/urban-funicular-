@@ -38,6 +38,32 @@
 		A129 /* NetworkService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F129 /* NetworkService.swift */; };
 		A130 /* ThemeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F130 /* ThemeManager.swift */; };
 		A131 /* Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F131 /* Extensions.swift */; };
+		A132 /* JarvisSkill.swift in Sources */ = {isa = PBXBuildFile; fileRef = F132 /* JarvisSkill.swift */; };
+		A133 /* SkillContext.swift in Sources */ = {isa = PBXBuildFile; fileRef = F133 /* SkillContext.swift */; };
+		A134 /* SkillRegistry.swift in Sources */ = {isa = PBXBuildFile; fileRef = F134 /* SkillRegistry.swift */; };
+		A135 /* JarvisAgent.swift in Sources */ = {isa = PBXBuildFile; fileRef = F135 /* JarvisAgent.swift */; };
+		A136 /* JarvisReminderStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F136 /* JarvisReminderStore.swift */; };
+		A137 /* JarvisSampleData.swift in Sources */ = {isa = PBXBuildFile; fileRef = F137 /* JarvisSampleData.swift */; };
+		A138 /* ChatSearchSkill.swift in Sources */ = {isa = PBXBuildFile; fileRef = F138 /* ChatSearchSkill.swift */; };
+		A139 /* ChatSummarizeSkill.swift in Sources */ = {isa = PBXBuildFile; fileRef = F139 /* ChatSummarizeSkill.swift */; };
+		A140 /* MessageDraftSkill.swift in Sources */ = {isa = PBXBuildFile; fileRef = F140 /* MessageDraftSkill.swift */; };
+		A141 /* TranslateSkill.swift in Sources */ = {isa = PBXBuildFile; fileRef = F141 /* TranslateSkill.swift */; };
+		A142 /* ReminderSkill.swift in Sources */ = {isa = PBXBuildFile; fileRef = F142 /* ReminderSkill.swift */; };
+		A143 /* StickerSuggestSkill.swift in Sources */ = {isa = PBXBuildFile; fileRef = F143 /* StickerSuggestSkill.swift */; };
+		A144 /* PrivacySettingsSkill.swift in Sources */ = {isa = PBXBuildFile; fileRef = F144 /* PrivacySettingsSkill.swift */; };
+		A145 /* PlannerSkill.swift in Sources */ = {isa = PBXBuildFile; fileRef = F145 /* PlannerSkill.swift */; };
+		A146 /* AssistantSkill.swift in Sources */ = {isa = PBXBuildFile; fileRef = F146 /* AssistantSkill.swift */; };
+		A147 /* SafetySkill.swift in Sources */ = {isa = PBXBuildFile; fileRef = F147 /* SafetySkill.swift */; };
+		A148 /* JarvisMemoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F148 /* JarvisMemoryStore.swift */; };
+		A149 /* MemorySkill.swift in Sources */ = {isa = PBXBuildFile; fileRef = F149 /* MemorySkill.swift */; };
+		A150 /* LinkSafetyService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F150 /* LinkSafetyService.swift */; };
+		A151 /* LinkSafetySkill.swift in Sources */ = {isa = PBXBuildFile; fileRef = F151 /* LinkSafetySkill.swift */; };
+		A152 /* MessageScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = F152 /* MessageScheduler.swift */; };
+		A153 /* ScheduleMessageSkill.swift in Sources */ = {isa = PBXBuildFile; fileRef = F153 /* ScheduleMessageSkill.swift */; };
+		A154 /* LLMRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = F154 /* LLMRequest.swift */; };
+		A155 /* LLMClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = F155 /* LLMClient.swift */; };
+		A156 /* JarvisSystemPrompt.swift in Sources */ = {isa = PBXBuildFile; fileRef = F156 /* JarvisSystemPrompt.swift */; };
+		A157 /* SkillsCatalogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F157 /* SkillsCatalogView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -72,6 +98,32 @@
 		F129 /* NetworkService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkService.swift; sourceTree = "<group>"; };
 		F130 /* ThemeManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeManager.swift; sourceTree = "<group>"; };
 		F131 /* Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Extensions.swift; sourceTree = "<group>"; };
+		F132 /* JarvisSkill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JarvisSkill.swift; sourceTree = "<group>"; };
+		F133 /* SkillContext.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkillContext.swift; sourceTree = "<group>"; };
+		F134 /* SkillRegistry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkillRegistry.swift; sourceTree = "<group>"; };
+		F135 /* JarvisAgent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JarvisAgent.swift; sourceTree = "<group>"; };
+		F136 /* JarvisReminderStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JarvisReminderStore.swift; sourceTree = "<group>"; };
+		F137 /* JarvisSampleData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JarvisSampleData.swift; sourceTree = "<group>"; };
+		F138 /* ChatSearchSkill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatSearchSkill.swift; sourceTree = "<group>"; };
+		F139 /* ChatSummarizeSkill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatSummarizeSkill.swift; sourceTree = "<group>"; };
+		F140 /* MessageDraftSkill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageDraftSkill.swift; sourceTree = "<group>"; };
+		F141 /* TranslateSkill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranslateSkill.swift; sourceTree = "<group>"; };
+		F142 /* ReminderSkill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderSkill.swift; sourceTree = "<group>"; };
+		F143 /* StickerSuggestSkill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StickerSuggestSkill.swift; sourceTree = "<group>"; };
+		F144 /* PrivacySettingsSkill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivacySettingsSkill.swift; sourceTree = "<group>"; };
+		F145 /* PlannerSkill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlannerSkill.swift; sourceTree = "<group>"; };
+		F146 /* AssistantSkill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AssistantSkill.swift; sourceTree = "<group>"; };
+		F147 /* SafetySkill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafetySkill.swift; sourceTree = "<group>"; };
+		F148 /* JarvisMemoryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JarvisMemoryStore.swift; sourceTree = "<group>"; };
+		F149 /* MemorySkill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemorySkill.swift; sourceTree = "<group>"; };
+		F150 /* LinkSafetyService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LinkSafetyService.swift; sourceTree = "<group>"; };
+		F151 /* LinkSafetySkill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LinkSafetySkill.swift; sourceTree = "<group>"; };
+		F152 /* MessageScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageScheduler.swift; sourceTree = "<group>"; };
+		F153 /* ScheduleMessageSkill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleMessageSkill.swift; sourceTree = "<group>"; };
+		F154 /* LLMRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LLMRequest.swift; sourceTree = "<group>"; };
+		F155 /* LLMClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LLMClient.swift; sourceTree = "<group>"; };
+		F156 /* JarvisSystemPrompt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JarvisSystemPrompt.swift; sourceTree = "<group>"; };
+		F157 /* SkillsCatalogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkillsCatalogView.swift; sourceTree = "<group>"; };
 		FPLIST /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		FAPP /* SparkMessenger.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SparkMessenger.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -191,6 +243,7 @@
 			isa = PBXGroup;
 			children = (
 				F117 /* JarvisView.swift */,
+				F157 /* SkillsCatalogView.swift */,
 			);
 			path = Jarvis;
 			sourceTree = "<group>";
@@ -232,8 +285,81 @@
 				F128 /* NotificationService.swift */,
 				F129 /* NetworkService.swift */,
 				F130 /* ThemeManager.swift */,
+				GJARVSRV /* Jarvis */,
 			);
 			path = Services;
+			sourceTree = "<group>";
+		};
+		GJARVSRV /* Jarvis */ = {
+			isa = PBXGroup;
+			children = (
+				F132 /* JarvisSkill.swift */,
+				F133 /* SkillContext.swift */,
+				F134 /* SkillRegistry.swift */,
+				F135 /* JarvisAgent.swift */,
+				F136 /* JarvisReminderStore.swift */,
+				F137 /* JarvisSampleData.swift */,
+				GSKILLS /* Skills */,
+				GLLM /* LLM */,
+				GMEM /* Memory */,
+				GSAFE /* Safety */,
+				GSCHED /* Scheduling */,
+			);
+			path = Jarvis;
+			sourceTree = "<group>";
+		};
+		GSKILLS /* Skills */ = {
+			isa = PBXGroup;
+			children = (
+				F138 /* ChatSearchSkill.swift */,
+				F139 /* ChatSummarizeSkill.swift */,
+				F140 /* MessageDraftSkill.swift */,
+				F141 /* TranslateSkill.swift */,
+				F142 /* ReminderSkill.swift */,
+				F143 /* StickerSuggestSkill.swift */,
+				F144 /* PrivacySettingsSkill.swift */,
+				F145 /* PlannerSkill.swift */,
+				F146 /* AssistantSkill.swift */,
+				F147 /* SafetySkill.swift */,
+				F149 /* MemorySkill.swift */,
+				F151 /* LinkSafetySkill.swift */,
+				F153 /* ScheduleMessageSkill.swift */,
+			);
+			path = Skills;
+			sourceTree = "<group>";
+		};
+		GLLM /* LLM */ = {
+			isa = PBXGroup;
+			children = (
+				F154 /* LLMRequest.swift */,
+				F155 /* LLMClient.swift */,
+				F156 /* JarvisSystemPrompt.swift */,
+			);
+			path = LLM;
+			sourceTree = "<group>";
+		};
+		GMEM /* Memory */ = {
+			isa = PBXGroup;
+			children = (
+				F148 /* JarvisMemoryStore.swift */,
+			);
+			path = Memory;
+			sourceTree = "<group>";
+		};
+		GSAFE /* Safety */ = {
+			isa = PBXGroup;
+			children = (
+				F150 /* LinkSafetyService.swift */,
+			);
+			path = Safety;
+			sourceTree = "<group>";
+		};
+		GSCHED /* Scheduling */ = {
+			isa = PBXGroup;
+			children = (
+				F152 /* MessageScheduler.swift */,
+			);
+			path = Scheduling;
 			sourceTree = "<group>";
 		};
 		GRES /* Resources */ = {
@@ -342,6 +468,32 @@
 				A129 /* NetworkService.swift in Sources */,
 				A130 /* ThemeManager.swift in Sources */,
 				A131 /* Extensions.swift in Sources */,
+				A132 /* JarvisSkill.swift in Sources */,
+				A133 /* SkillContext.swift in Sources */,
+				A134 /* SkillRegistry.swift in Sources */,
+				A135 /* JarvisAgent.swift in Sources */,
+				A136 /* JarvisReminderStore.swift in Sources */,
+				A137 /* JarvisSampleData.swift in Sources */,
+				A138 /* ChatSearchSkill.swift in Sources */,
+				A139 /* ChatSummarizeSkill.swift in Sources */,
+				A140 /* MessageDraftSkill.swift in Sources */,
+				A141 /* TranslateSkill.swift in Sources */,
+				A142 /* ReminderSkill.swift in Sources */,
+				A143 /* StickerSuggestSkill.swift in Sources */,
+				A144 /* PrivacySettingsSkill.swift in Sources */,
+				A145 /* PlannerSkill.swift in Sources */,
+				A146 /* AssistantSkill.swift in Sources */,
+				A147 /* SafetySkill.swift in Sources */,
+				A148 /* JarvisMemoryStore.swift in Sources */,
+				A149 /* MemorySkill.swift in Sources */,
+				A150 /* LinkSafetyService.swift in Sources */,
+				A151 /* LinkSafetySkill.swift in Sources */,
+				A152 /* MessageScheduler.swift in Sources */,
+				A153 /* ScheduleMessageSkill.swift in Sources */,
+				A154 /* LLMRequest.swift in Sources */,
+				A155 /* LLMClient.swift in Sources */,
+				A156 /* JarvisSystemPrompt.swift in Sources */,
+				A157 /* SkillsCatalogView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -26,6 +26,26 @@ class JarvisViewModel: ObservableObject {
 
     private var cancellables = Set<AnyCancellable>()
 
+    /// Ядро агента: реестр скиллов + цикл Analyze → Plan → Act → Verify → Respond.
+    private let agent = JarvisAgent()
+
+    /// Реестр скиллов и память — для экрана «Скиллы Jarvis» (F33).
+    var registry: SkillRegistry { agent.registry }
+    var memory: JarvisMemoryStore { agent.context.memory }
+
+    /// Настроен ли LLM (F01).
+    var isLLMConfigured: Bool { agent.llm.isConfigured }
+
+    /// Сохранить/очистить API-ключ LLM (F01). Пустая строка — удалить ключ.
+    func setLLMKey(_ key: String) {
+        let trimmed = key.trimmingCharacters(in: .whitespacesAndNewlines)
+        if trimmed.isEmpty {
+            agent.llm.clearKey()
+        } else {
+            agent.llm.saveKey(trimmed)
+        }
+    }
+
     struct QuickAction: Identifiable {
         let id = UUID()
         let icon: String
@@ -47,11 +67,12 @@ class JarvisViewModel: ObservableObject {
         isThinking = true
         statusText = "Думаю..."
 
-        DispatchQueue.main.asyncAfter(deadline: .now() + Double.random(in: 0.8...1.8)) { [weak self] in
+        Task { [weak self] in
             guard let self else { return }
+            try? await Task.sleep(nanoseconds: UInt64(Double.random(in: 0.8...1.8) * 1_000_000_000))
+            let response = await self.generateResponse(for: text)
             self.isThinking = false
             self.statusText = "Готов помочь"
-            let response = self.generateResponse(for: text)
             self.messages.append(response)
         }
     }
@@ -72,56 +93,8 @@ class JarvisViewModel: ObservableObject {
         }
     }
 
-    private func generateResponse(for input: String) -> JarvisMessage {
-        let lower = input.lowercased()
-
-        if lower.contains("сообщени") || lower.contains("написа") {
-            return JarvisMessage(
-                "Конечно! Вот несколько вариантов:\n\n1. «Привет! Как дела? Давно не общались, хотел узнать как ты.»\n2. «Добрый день! Хотел уточнить насчёт нашей встречи.»\n3. «Привет! Есть минута поговорить?»",
-                isFromUser: false,
-                suggestions: ["Более формально", "Неформально", "Короче"]
-            )
-        } else if lower.contains("напоминани") || lower.contains("напомни") {
-            return JarvisMessage(
-                "Хорошо! На когда создать напоминание?\n\nПопулярные варианты: сегодня вечером, завтра утром, в понедельник.",
-                isFromUser: false,
-                suggestions: ["Сегодня в 18:00", "Завтра в 9:00", "В понедельник", "Выбрать время"]
-            )
-        } else if lower.contains("стикер") || lower.contains("смайл") {
-            return JarvisMessage(
-                "Для хорошего настроения подойдут:\n\n😎 «Spark Vibes» — уже у вас!\n🐱 «Neon Cats» — 80 Spark\n🎌 «Anime Moods» — 120 Spark\n\nХотите открыть магазин стикеров?",
-                isFromUser: false,
-                suggestions: ["Открыть магазин", "Использовать бесплатные"]
-            )
-        } else if lower.contains("перевед") || lower.contains("перевод") {
-            return JarvisMessage(
-                "Напишите текст для перевода, и я переведу его на нужный язык. Доступно 50+ языков!",
-                isFromUser: false,
-                suggestions: ["Английский", "Немецкий", "Китайский", "Французский"]
-            )
-        } else if lower.contains("настрой") || lower.contains("привать") || lower.contains("безопасн") {
-            return JarvisMessage(
-                "Рекомендую следующие настройки приватности:\n\n🔒 Включите двухфакторную аутентификацию\n👁 Скройте статус «онлайн» от незнакомцев\n🔐 Включите исчезающие сообщения\n\nОткрыть настройки?",
-                isFromUser: false,
-                suggestions: ["Открыть настройки", "Подробнее о 2FA"]
-            )
-        } else if lower.contains("spark") || lower.contains("баланс") {
-            return JarvisMessage(
-                "Ваш баланс Spark: 250 ⚡️\n\nSpark — внутренняя валюта SparkMessenger. Используйте для:\n• Стикерпаков\n• Тем оформления\n• Premium-функций\n\nПополнить баланс?",
-                isFromUser: false,
-                suggestions: ["Пополнить", "В магазин", "История операций"]
-            )
-        } else {
-            let responses = [
-                ("Понял ваш запрос! Могу помочь с написанием сообщений, напоминаниями, поиском стикеров или настройками. Что хотите сделать?",
-                 ["Написать сообщение", "Напоминание", "Стикеры"]),
-                ("Отличный вопрос! Давайте разберёмся вместе. Уточните подробности, и я постараюсь помочь.",
-                 ["Уточнить запрос", "Другой вопрос"]),
-                ("Я изучил ваш запрос. Вот что могу предложить: помощь с текстами, напоминания, настройки конфиденциальности или поиск контента.",
-                 ["Подробнее", "Начать заново"])
-            ]
-            let (text, suggestions) = responses.randomElement()!
-            return JarvisMessage(text, isFromUser: false, suggestions: suggestions)
-        }
+    private func generateResponse(for input: String) async -> JarvisMessage {
+        let response = await agent.respond(to: input, history: messages)
+        return JarvisMessage(response.text, isFromUser: false, suggestions: response.suggestions)
     }
 }

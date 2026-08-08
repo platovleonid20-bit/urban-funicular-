@@ -1,0 +1,38 @@
+# === Секреты и ключи подписи ===
+*.jks
+*.keystore
+*.p12
+*.key
+local.properties
+
+# === Данные сервера (пользователи, контакты, история — приватное) ===
+server/data/
+
+# === Зависимости npm ===
+node_modules/
+
+# === Сборки и кеши ===
+.gradle/
+build/
+**/build/
+.kotlin/
+.cxx/
+*.log
+
+# === Артефакты сборки (установщики, runtime) ===
+SparkMessenger-Windows.zip
+SparkMessenger-Windows/
+app-release.apk
+
+# === Локальные заметки ассистента ===
+.crab/
+
+# === Android SDK (скачанный тулчейн) ===
+Android/
+
+# === IDE / ОС ===
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db

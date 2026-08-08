@@ -1,0 +1,17 @@
+{
+  "name": "sparkmessenger-server",
+  "version": "1.0.0",
+  "description": "Backend для SparkMessenger: уникальные ники, контакты, переписка в реальном времени (WebSocket)",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "allowScripts": ["ws"]
+}

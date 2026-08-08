@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SparkMessenger — мессенджер, который думает за тебя</title>
+<meta name="description" content="SparkMessenger — быстрый и приватный мессенджер со встроенным ИИ-агентом Jarvis: умный поиск, напоминания, отложенные сообщения и анти-фишинг.">
+<meta property="og:title" content="SparkMessenger — мессенджер, который думает за тебя">
+<meta property="og:description" content="ИИ-агент Jarvis внутри: поиск, память, напоминания, безопасность.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M35 10 18 36h12l-3 18 19-28H33l2-16z' fill='%2306060b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+
+<div class="noise" aria-hidden="true"></div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header" id="siteHeader">
+  <a class="brand" href="#top" aria-label="SparkMessenger — на главную">
+    <span class="brand-mark">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+        <rect width="64" height="64" rx="16" fill="url(#brandGrad)"/>
+        <path d="M35 10 18 36h12l-3 18 19-28H33l2-16z" fill="#06060b"/>
+      </svg>
+    </span>
+    <span class="brand-name">Spark<em>Messenger</em></span>
+  </a>
+
+  <nav class="nav" id="nav" aria-label="Основная навигация">
+    <a href="#features" class="nav-link">Возможности</a>
+    <a href="#jarvis" class="nav-link">Jarvis</a>
+    <a href="#security" class="nav-link">Безопасность</a>
+    <a href="#stats" class="nav-link">Цифры</a>
+    <a href="#download" class="nav-link nav-cta-mobile btn btn-primary btn-sm">Скачать</a>
+  </nav>
+
+  <div class="header-actions">
+    <a href="#download" class="btn btn-primary btn-sm" data-magnetic>Скачать</a>
+    <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="orb orb--violet" data-parallax="0.16" aria-hidden="true"></div>
+    <div class="orb orb--cyan" data-parallax="0.10" aria-hidden="true"></div>
+    <div class="orb orb--mint" data-parallax="0.22" aria-hidden="true"></div>
+    <div class="hero-grid" aria-hidden="true"></div>
+    <span class="hero-label" aria-hidden="true">EST. 2026 — MESSENGER</span>
+
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="kicker reveal" style="--d:.05s"><span class="kicker-dot"></span>SparkMessenger 2.0 · ИИ-агент Jarvis внутри</div>
+
+        <h1 class="hero-title" id="heroTitle">
+          <span class="w" style="--d:.02s"><span>Мессенджер,</span></span>
+          <span class="w w--grad" style="--d:.12s"><span>который думает</span></span>
+          <span class="w" style="--d:.22s"><span>за&nbsp;тебя.</span></span>
+        </h1>
+
+        <p class="hero-sub reveal" style="--d:.34s">
+          Быстрый, приватный и без рекламы. Jarvis найдёт любую переписку, напишет сообщение за тебя,
+          напомнит в нужный момент и проверит ссылку до того, как ты её откроешь.
+        </p>
+
+        <div class="hero-actions reveal" style="--d:.44s">
+          <a href="#download" class="btn btn-primary btn-lg" data-magnetic>
+            <span class="btn-label">Скачать приложение</span>
+            <span class="btn-arrow" aria-hidden="true">↓</span>
+          </a>
+          <a href="#jarvis" class="btn btn-ghost btn-lg" data-magnetic>Что умеет Jarvis</a>
+        </div>
+
+        <div class="hero-proof reveal" style="--d:.54s">
+          <div class="avatars" aria-hidden="true">
+            <span class="avatar avatar--a">А</span>
+            <span class="avatar avatar--m">М</span>
+            <span class="avatar avatar--s">С</span>
+            <span class="avatar avatar--plus">+</span>
+          </div>
+          <p class="proof-text"><strong>13 скиллов</strong> агента · 15 000 RPS · <strong>0</strong> рекламы</p>
+        </div>
+      </div>
+
+      <!-- Phone mock -->
+      <div class="hero-visual reveal" style="--d:.3s">
+        <div class="float-chip chip--top" aria-hidden="true">✅ Запомнил. Маму зовут Таня.</div>
+        <div class="float-chip chip--bottom" aria-hidden="true">⚡ 15 000 RPS · 0 ошибок</div>
+
+        <div class="phone" id="phone" data-tilt>
+          <div class="phone-frame">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <div class="phone-screen">
+              <div class="p-top">
+                <span class="avatar avatar--jarvis" aria-hidden="true">J</span>
+                <div class="p-title"><strong>Jarvis</strong><span>агент · всегда онлайн</span></div>
+                <span class="p-dots" aria-hidden="true">•••</span>
+              </div>
+              <div class="p-body">
+                <div class="p-day">Сегодня</div>
+                <div class="bubble bubble--ai static">Привет! Я твой агент в мессенджере ✨</div>
+                <div class="bubble bubble--ai static">Нашёл переписку про встречу: завтра, 15:00, кофейня «Молоко».</div>
+                <div class="bubble bubble--user static">напомни завтра в 14:00</div>
+                <div class="typing" aria-hidden="true"><span></span><span></span><span></span></div>
+                <div class="p-chips">
+                  <span class="chip">🔍 Поиск</span>
+                  <span class="chip">⏰ Напоминание</span>
+                  <span class="chip">🛡 Проверка</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MARQUEE ================= -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Без рекламы</span><i>✦</i>
+      <span>Настоящее шифрование</span><i>✦</i>
+      <span>ИИ-агент Jarvis</span><i>✦</i>
+      <span>Уникальные ники</span><i>✦</i>
+      <span>Отложенные сообщения</span><i>✦</i>
+      <span>Анти-фишинг</span><i>✦</i>
+      <span>Без рекламы</span><i>✦</i>
+      <span>Настоящее шифрование</span><i>✦</i>
+      <span>ИИ-агент Jarvis</span><i>✦</i>
+      <span>Уникальные ники</span><i>✦</i>
+      <span>Отложенные сообщения</span><i>✦</i>
+      <span>Анти-фишинг</span><i>✦</i>
+    </div>
+  </div>
+
+  <!-- ================= FEATURES (bento) ================= -->
+  <section class="features section" id="features">
+    <div class="ghost-word" aria-hidden="true">JARVIS</div>
+    <div class="section-head">
+      <p class="kicker reveal"><span class="kicker-dot"></span>Возможности</p>
+      <h2 class="section-title reveal" style="--d:.08s">Не просто чат.<br><em>Настоящий агент</em> внутри.</h2>
+      <p class="section-sub reveal" style="--d:.16s">Каждая функция — это не кнопка-заглушка, а рабочий скилл Jarvis, который уже живёт в приложении.</p>
+    </div>
+
+    <div class="bento">
+      <article class="card card--wide reveal" style="--d:.05s">
+        <div class="card-icon">🤖</div>
+        <h3>Jarvis — агент в каждом чате</h3>
+        <p>13 офлайн-скиллов: умный поиск по переписке, резюме диалогов, перевод, стикеры по настроению и планировщик. Работает даже без интернета, а с подключённым LLM отвечает ещё умнее.</p>
+        <div class="card-tags">
+          <span class="tag">chat.search</span><span class="tag">summarize</span><span class="tag">translate</span><span class="tag">planner</span>
+        </div>
+      </article>
+
+      <article class="card reveal" style="--d:.12s">
+        <div class="card-icon">⏰</div>
+        <h3>Отложенные сообщения</h3>
+        <p>«Отправь маме в 19:00» — Jarvis поставит в очередь и доставит точно в срок.</p>
+      </article>
+
+      <article class="card reveal" style="--d:.18s">
+        <div class="card-icon">🧠</div>
+        <h3>Вечная память</h3>
+        <p>«Запомни: маму зовут Таня». Факты хранятся локально и всплывают, когда нужны.</p>
+      </article>
+
+      <article class="card reveal" style="--d:.24s">
+        <div class="card-icon">🛡</div>
+        <h3>Анти-фишинг</h3>
+        <p>Проверка ссылок до клика: сокращатели, IP-домены и мошеннические TLD подсвечиваются сразу.</p>
+      </article>
+
+      <article class="card reveal" style="--d:.30s">
+        <div class="card-icon">✨</div>
+        <h3>Уникальные ники</h3>
+        <p>Один человек — один ник. Найдёшь любого по @username, как в Telegram.</p>
+      </article>
+
+      <article class="card card--accent reveal" style="--d:.36s">
+        <div class="card-icon">💬</div>
+        <h3>Real-time переписка</h3>
+        <p>WebSocket-доставка в миллисекундах: статусы «отправлено → прочитано» и история на своём сервере.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= JARVIS DEMO ================= -->
+  <section class="jarvis section" id="jarvis">
+    <div class="jarvis-panel">
+      <div class="jarvis-copy">
+        <p class="kicker reveal"><span class="kicker-dot"></span>Демо агента</p>
+        <h2 class="section-title reveal" style="--d:.08s">Скажи Jarvis —<br><em>он сделает.</em></h2>
+        <p class="section-sub reveal" style="--d:.16s">Живой сценарий из приложения. Слева — то, что видит пользователь: skeleton-загрузка, индикатор набора и ответ агента.</p>
+        <ul class="jarvis-feats reveal" style="--d:.24s">
+          <li><span>✅</span> Парсинг времени: «завтра», «через 2 часа», «в понедельник»</li>
+          <li><span>✅</span> Подтверждение необратимых действий</li>
+          <li><span>✅</span> Офлайн-режим: скиллы работают без сети</li>
+        </ul>
+      </div>
+
+      <div class="chat-mock reveal" style="--d:.2s" id="chatMock">
+        <div class="cm-head">
+          <span class="avatar avatar--jarvis" aria-hidden="true">J</span>
+          <div><strong>Jarvis</strong><span class="cm-online">онлайн</span></div>
+          <span class="cm-meta" aria-hidden="true">14:02</span>
+        </div>
+        <div class="cm-body" id="cmBody">
+          <div class="skel skel--user"></div>
+          <div class="skel skel--ai skel--w80"></div>
+          <div class="skel skel--ai skel--w60"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECURITY ================= -->
+  <section class="security section" id="security">
+    <div class="sec-visual reveal">
+      <div class="shield" aria-hidden="true">
+        <svg viewBox="0 0 64 72" fill="none">
+          <path d="M32 2 58 12v24c0 16-10 27-26 34C16 63 6 52 6 36V12L32 2z" stroke="url(#secGrad)" stroke-width="2.5"/>
+          <path d="M32 16v18m0 0-7-7m7 7 7-7" stroke="url(#secGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs><linearGradient id="secGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#5eead4"/></linearGradient></defs>
+        </svg>
+      </div>
+    </div>
+    <div class="sec-copy">
+      <p class="kicker reveal"><span class="kicker-dot"></span>Приватность</p>
+      <h2 class="section-title reveal" style="--d:.08s">Твоя переписка —<br><em>только твоя.</em></h2>
+      <div class="sec-list">
+        <div class="sec-item reveal" style="--d:.14s">
+          <span class="sec-ico">🔐</span>
+          <div><h4>Приватность по умолчанию</h4><p>Последний вход, фото и статус скрываются одним переключателем — как в Telegram.</p></div>
+        </div>
+        <div class="sec-item reveal" style="--d:.20s">
+          <span class="sec-ico">🔎</span>
+          <div><h4>Свой сервер</h4><p>Ники, контакты и история живут на твоём сервере — никаких корпоративных дата-центров.</p></div>
+        </div>
+        <div class="sec-item reveal" style="--d:.26s">
+          <span class="sec-ico">🚫</span>
+          <div><h4>Без рекламы и трекеров</h4><p>Ноль аналитики на стороне третьих лиц. Только ты и твой собеседник.</p></div>
+        </div>
+        <div class="sec-item reveal" style="--d:.32s">
+          <span class="sec-ico">🛡</span>
+          <div><h4>Защита от фишинга</h4><p>Любая ссылка проходит проверку: чёрные списки, сокращатели, обфускация «@».</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STATS ================= -->
+  <section class="stats section" id="stats">
+    <div class="section-head">
+      <p class="kicker reveal"><span class="kicker-dot"></span>Проверено нагрузкой</p>
+      <h2 class="section-title reveal" style="--d:.08s">Цифры, которые <em>не врут</em></h2>
+    </div>
+    <div class="stats-grid" id="statsGrid">
+      <div class="stat reveal" style="--d:.05s">
+        <div class="skel skel--num" data-count="15000" data-format="1">0</div>
+        <p class="stat-label">запросов/сек держит сервер</p>
+      </div>
+      <div class="stat reveal" style="--d:.12s">
+        <div class="skel skel--num" data-count="0">0</div>
+        <p class="stat-label">ошибок в стресс-тесте</p>
+      </div>
+      <div class="stat reveal" style="--d:.19s">
+        <div class="skel skel--num" data-count="13">0</div>
+        <p class="stat-label">скиллов у агента Jarvis</p>
+      </div>
+      <div class="stat reveal" style="--d:.26s">
+        <div class="skel skel--num" data-count="100" data-suffix="%">0</div>
+        <p class="stat-label">офлайн-работа скиллов</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <section class="cta section" id="download">
+    <div class="cta-panel reveal">
+      <p class="kicker kicker--light"><span class="kicker-dot"></span>Пора переписываться</p>
+      <h2 class="cta-title">Готов к мессенджеру,<br>который <em>думает</em>?</h2>
+      <p class="cta-sub">Скачай SparkMessenger, заведи уникальный ник и добавляй людей по @username — переписка в реальном времени, без ботов и выдуманных контактов.</p>
+      <div class="cta-actions">
+        <a href="#" class="btn btn-light btn-lg" data-magnetic>
+          <span class="btn-label">⬇ Скачать для Android</span>
+        </a>
+        <a href="#features" class="btn btn-ghost-dark btn-lg" data-magnetic>Смотреть возможности</a>
+      </div>
+      <p class="cta-note">Android 7+ · открытый код · сервер — свой</p>
+    </div>
+  </section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="#top">
+        <span class="brand-mark">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <defs><linearGradient id="brandGrad2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+            <rect width="64" height="64" rx="16" fill="url(#brandGrad2)"/>
+            <path d="M35 10 18 36h12l-3 18 19-28H33l2-16z" fill="#06060b"/>
+          </svg>
+        </span>
+        <span class="brand-name">Spark<em>Messenger</em></span>
+      </a>
+      <p>Мессенджер, который думает за тебя. Сделано с ❤️ и Jarvis.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Продукт</h5>
+      <a href="#features">Возможности</a>
+      <a href="#jarvis">Jarvis-агент</a>
+      <a href="#security">Безопасность</a>
+      <a href="#stats">Цифры</a>
+    </div>
+    <div class="footer-col">
+      <h5>Разработчикам</h5>
+      <a href="#download">Скачать APK</a>
+      <a href="#download">Свой сервер</a>
+      <a href="#top">Открытый код</a>
+    </div>
+    <div class="footer-col">
+      <h5>Правовое</h5>
+      <a href="#top">Конфиденциальность</a>
+      <a href="#top">Условия</a>
+      <a href="#top">Без рекламы</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 SparkMessenger</span>
+    <span class="footer-heart">EST. 2026 · MESSENGER</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

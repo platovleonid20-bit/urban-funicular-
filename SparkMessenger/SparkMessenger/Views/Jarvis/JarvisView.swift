@@ -4,6 +4,7 @@ struct JarvisView: View {
     @StateObject private var viewModel = JarvisViewModel()
     @Environment(\.dismiss) var dismiss
     @State private var inputText = ""
+    @State private var showSkills = false
     @FocusState private var inputFocused: Bool
 
     var body: some View {
@@ -20,6 +21,12 @@ struct JarvisView: View {
             }
             .preferredColorScheme(.dark)
             .navigationBarHidden(true)
+            .sheet(isPresented: $showSkills) {
+                SkillsCatalogView(
+                    registry: viewModel.registry,
+                    memory: viewModel.memory
+                )
+            }
         }
     }
 
@@ -70,7 +77,7 @@ struct JarvisView: View {
 
             Spacer()
 
-            Button(action: {}) {
+            Button(action: { showSkills = true }) {
                 Image(systemName: "slider.horizontal.3")
                     .font(.system(size: 18))
                     .foregroundColor(.white.opacity(0.7))
